@@ -29,6 +29,7 @@
 		let k = 0; // |wave vector| in rad per px
 		let glitching = false;
 		let boot: Map<string, [string, string]> | null = null;
+		let cellW = 0;
 
 		/**
 		 * After assembly the logo is plain text painted with a diagonal repeating gradient
@@ -40,6 +41,7 @@
 			pre.appendChild(probe);
 			const cw = probe.getBoundingClientRect().width / 20;
 			probe.remove();
+			cellW = cw;
 			const lh = fontSize * LH;
 			if (!cw) return;
 			const kx = 1 / (5 * cw);
@@ -148,8 +150,8 @@
 
 		const onMove = (e: PointerEvent) => {
 			const r = pre.getBoundingClientRect();
-			mouse.col = ((e.clientX - r.left) / r.width) * WIDTH;
-			mouse.row = ((e.clientY - r.top) / r.height) * ART.length;
+			mouse.col = (e.clientX - r.left) / (cellW || r.width / WIDTH);
+			mouse.row = (e.clientY - r.top) / (fontSize * LH);
 			const nearLogo = mouse.row > -3 && mouse.row < ART.length + 3 && mouse.col > -5 && mouse.col < WIDTH + 5;
 			if (nearLogo) glitching = true;
 			else if (glitching) {

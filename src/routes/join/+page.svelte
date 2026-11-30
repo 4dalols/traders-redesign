@@ -35,7 +35,7 @@
 			<h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-[800] tracking-[-0.03em] text-zinc-50">
 				Join Us
 			</h1>
-			<div class="mt-5 h-[3px] w-20 bg-gradient-to-r from-green-electric to-amber-accent"></div>
+			<div class="mt-5 h-[3px] w-20 bg-gradient-to-r from-green-electric to-mono-mid"></div>
 			<p class="mt-8 max-w-2xl text-lg md:text-xl leading-relaxed text-zinc-300 font-light">
 				Traders@MIT is a small group of ~25 undergraduate students with a flat structure.
 				Every board member contributes meaningfully to the club. No trading experience required.
@@ -91,18 +91,18 @@
 			</div>
 
 			<!-- Develop Exchange -->
-			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-violet-accent/30 hover:bg-zinc-900/40">
-				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-violet-accent to-violet-accent/0"></div>
-				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-violet-accent via-violet-accent/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
+			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-mono-light/30 hover:bg-zinc-900/40">
+				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-mono-light to-mono-light/0"></div>
+				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-mono-light via-mono-light/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
 				<div class="flex items-center gap-4 mb-5">
-					<div class="flex h-10 w-10 items-center justify-center border border-zinc-700/50 text-violet-accent transition-colors duration-300 group-hover:border-violet-accent/40">
+					<div class="flex h-10 w-10 items-center justify-center border border-zinc-700/50 text-mono-light transition-colors duration-300 group-hover:border-mono-light/40">
 						<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
 						</svg>
 					</div>
-					<span class="font-mono text-xs tracking-[0.25em] uppercase text-violet-accent/80">02</span>
+					<span class="font-mono text-xs tracking-[0.25em] uppercase text-mono-light/80">02</span>
 				</div>
-				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-violet-accent">Develop the Exchange</h3>
+				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-mono-light">Develop the Exchange</h3>
 				<p class="mt-4 text-sm leading-relaxed text-zinc-300 font-light">
 					Build and maintain the trading exchange platform that powers
 					the competition.
@@ -110,18 +110,18 @@
 			</div>
 
 			<!-- Logistics -->
-			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-amber-accent/30 hover:bg-zinc-900/40">
-				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-amber-accent to-amber-accent/0"></div>
-				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-amber-accent via-amber-accent/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
+			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-mono-mid/30 hover:bg-zinc-900/40">
+				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-mono-mid to-mono-mid/0"></div>
+				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-mono-mid via-mono-mid/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
 				<div class="flex items-center gap-4 mb-5">
-					<div class="flex h-10 w-10 items-center justify-center border border-zinc-700/50 text-amber-accent transition-colors duration-300 group-hover:border-amber-accent/40">
+					<div class="flex h-10 w-10 items-center justify-center border border-zinc-700/50 text-mono-mid transition-colors duration-300 group-hover:border-mono-mid/40">
 						<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
 						</svg>
 					</div>
-					<span class="font-mono text-xs tracking-[0.25em] uppercase text-amber-accent/80">03</span>
+					<span class="font-mono text-xs tracking-[0.25em] uppercase text-mono-mid/80">03</span>
 				</div>
-				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-amber-accent">Coordinate Logistics</h3>
+				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-mono-mid">Coordinate Logistics</h3>
 				<p class="mt-4 text-sm leading-relaxed text-zinc-300 font-light">
 					Organize the competition weekend, from venue booking and catering to
 					competitor communication and sponsor coordination.
@@ -152,11 +152,11 @@
 	<!-- Traders Week — creative timeline -->
 	<div class="mb-20 md:mb-28 fade-in-section" use:fadeIn>
 		<div class="relative mb-12">
-			<span class="font-mono text-xs tracking-[0.25em] uppercase text-violet-accent block mb-3">Fall Recruitment</span>
+			<span class="font-mono text-xs tracking-[0.25em] uppercase text-mono-light block mb-3">Fall Recruitment</span>
 			<h2 class="font-display text-3xl md:text-5xl font-[800] tracking-[-0.02em] text-zinc-50">
 				Traders Week
 			</h2>
-			<div class="mt-4 h-[2px] w-12 bg-violet-accent/80"></div>
+			<div class="mt-4 h-[2px] w-12 bg-mono-light/80"></div>
 			<p class="mt-6 text-sm text-zinc-300 font-light max-w-xl">
 				Each fall, we host Traders Week, a series of events to introduce students to the club
 				and quantitative finance.
@@ -166,13 +166,13 @@
 		<!-- Timeline -->
 		<div class="relative">
 			<!-- Vertical line -->
-			<div class="absolute left-[23px] top-0 bottom-0 w-[1px] bg-gradient-to-b from-green-electric/30 via-violet-accent/20 to-transparent hidden md:block"></div>
+			<div class="absolute left-[23px] top-0 bottom-0 w-[1px] bg-gradient-to-b from-green-electric/30 via-mono-light/20 to-transparent hidden md:block"></div>
 
 			<div class="space-y-4">
 				{#each [
 					{ num: '01', title: 'Intro to Traders & Q&A', desc: 'Learn about the club and ask questions', color: 'green-electric', hover: { card: 'hover:border-green-electric/30', bar: 'from-green-electric via-green-electric/50', badge: 'group-hover:text-green-electric group-hover:border-green-electric/40', title: 'group-hover:text-green-electric' } },
 					{ num: '02', title: 'Grid Game', desc: 'Play a decision-making game and socialize', color: 'green-electric', hover: { card: 'hover:border-green-electric/30', bar: 'from-green-electric via-green-electric/50', badge: 'group-hover:text-green-electric group-hover:border-green-electric/40', title: 'group-hover:text-green-electric' } },
-					{ num: '03', title: 'Estimathon', desc: 'Test your estimation skills in a fun competition', color: 'violet-accent', hover: { card: 'hover:border-violet-accent/30', bar: 'from-violet-accent via-violet-accent/50', badge: 'group-hover:text-violet-accent group-hover:border-violet-accent/40', title: 'group-hover:text-violet-accent' } }
+					{ num: '03', title: 'Estimathon', desc: 'Test your estimation skills in a fun competition', color: 'mono-light', hover: { card: 'hover:border-mono-light/30', bar: 'from-mono-light via-mono-light/50', badge: 'group-hover:text-mono-light group-hover:border-mono-light/40', title: 'group-hover:text-mono-light' } }
 				] as event}
 					<div class="group flex items-start gap-6 relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-6 md:p-8 transition-all duration-500 {event.hover.card} hover:bg-zinc-900/40">
 						<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r {event.hover.bar} to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>

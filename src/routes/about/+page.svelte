@@ -50,7 +50,7 @@
 				<h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-[800] tracking-[-0.03em] text-zinc-50">
 					About
 				</h1>
-				<div class="mt-5 h-[3px] w-20 bg-gradient-to-r from-green-electric to-violet-accent"></div>
+				<div class="mt-5 h-[3px] w-20 bg-gradient-to-r from-green-electric to-mono-light"></div>
 				<p class="mt-8 text-lg md:text-xl leading-relaxed text-zinc-300 font-light">
 					Traders@MIT is MIT's premier undergraduate quantitative finance club. We partner
 					with leading trading firms to host the largest intercollegiate trading competition and
@@ -102,11 +102,11 @@
 			</div>
 
 			<!-- Education -->
-			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-violet-accent/30 hover:bg-zinc-900/40">
-				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-violet-accent to-violet-accent/0"></div>
-				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-violet-accent via-violet-accent/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
-				<span class="font-mono text-xs tracking-[0.25em] uppercase text-violet-accent/80 mb-4 block">02</span>
-				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-violet-accent">Education</h3>
+			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-mono-light/30 hover:bg-zinc-900/40">
+				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-mono-light to-mono-light/0"></div>
+				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-mono-light via-mono-light/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
+				<span class="font-mono text-xs tracking-[0.25em] uppercase text-mono-light/80 mb-4 block">02</span>
+				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-mono-light">Education</h3>
 				<p class="mt-4 text-sm leading-relaxed text-zinc-300 font-light">
 					Throughout the year, we hold internal seminars covering market
 					microstructure, quantitative strategies, probability, and other topics in
@@ -115,11 +115,11 @@
 			</div>
 
 			<!-- Industry -->
-			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-amber-accent/30 hover:bg-zinc-900/40">
-				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-amber-accent to-amber-accent/0"></div>
-				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-amber-accent via-amber-accent/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
-				<span class="font-mono text-xs tracking-[0.25em] uppercase text-amber-accent/80 mb-4 block">03</span>
-				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-amber-accent">Industry Connections</h3>
+			<div class="md:col-span-5 group relative overflow-hidden border border-zinc-800/50 bg-zinc-900/20 p-8 md:p-10 transition-all duration-500 hover:border-mono-mid/30 hover:bg-zinc-900/40">
+				<div class="absolute top-0 left-0 h-full w-[3px] bg-gradient-to-b from-mono-mid to-mono-mid/0"></div>
+				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-mono-mid via-mono-mid/50 to-transparent scale-x-0 origin-left transition-transform duration-700 group-hover:scale-x-100"></div>
+				<span class="font-mono text-xs tracking-[0.25em] uppercase text-mono-mid/80 mb-4 block">03</span>
+				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50 transition-colors duration-300 group-hover:text-mono-mid">Industry Connections</h3>
 				<p class="mt-4 text-sm leading-relaxed text-zinc-300 font-light">
 					We work closely with industry-leading sponsors who provide mentorship,
 					networking opportunities, and career insights.
