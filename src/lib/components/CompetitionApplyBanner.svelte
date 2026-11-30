@@ -8,7 +8,7 @@
 
 {#if competitionApplicationStatus === 'open'}
 <section
-	class="sticky top-20 z-40 border-b border-green-electric/30 bg-gradient-to-r from-green-electric/15 via-green-electric/[0.06] to-violet-accent/10 bg-[#050505]/90"
+	class="sticky top-20 z-40 border-b border-green-electric/30 bg-gradient-to-r from-green-electric/15 via-green-electric/[0.06] to-mono-light/10 bg-[#050505]/90"
 	aria-label="Competition applications"
 >
 	<div class="mx-auto flex max-w-[90rem] items-center justify-between gap-x-3 px-6 py-3 md:px-12 md:py-3.5">

@@ -212,14 +212,14 @@
 	onMount(() => {
 		const html = document.documentElement;
 		if (
-			sessionStorage.getItem('booted') ||
+			localStorage.getItem('booted') ||
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		) {
 			show = false;
 			html.classList.add('booted');
 			return;
 		}
-		sessionStorage.setItem('booted', '1');
+		localStorage.setItem('booted', '1');
 		html.classList.add('boot-lock');
 		const block = (e: Event) => {
 			e.preventDefault();

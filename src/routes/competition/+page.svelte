@@ -42,24 +42,24 @@
 
 	const facts = [
 		{ label: 'When', value: competitionEventDates, sub: 'Two days', stripe: 'from-green-electric to-green-electric/0', valueClass: 'text-zinc-50' },
-		{ label: 'Where', value: 'MIT Campus', sub: 'Cambridge, MA', stripe: 'from-violet-accent to-violet-accent/0', valueClass: 'text-zinc-50' },
-		{ label: 'Prizes', value: '$20K', odometer: true, sub: 'USD in prizes', stripe: 'from-amber-accent to-amber-accent/0', valueClass: 'font-mono text-green-electric' },
+		{ label: 'Where', value: 'MIT Campus', sub: 'Cambridge, MA', stripe: 'from-mono-light to-mono-light/0', valueClass: 'text-zinc-50' },
+		{ label: 'Prizes', value: '$20K', odometer: true, sub: 'USD in prizes', stripe: 'from-mono-mid to-mono-mid/0', valueClass: 'font-mono text-green-electric' },
 		{ label: 'Apply by', value: deadlineShort, sub: '11:59 PM ET', stripe: 'from-green-electric/60 to-green-electric/0', valueClass: 'text-zinc-50' }
 	];
 
 	const tone = {
 		green: { card: 'hover:border-green-electric/30', bar: 'from-green-electric via-green-electric/50', icon: 'text-green-electric group-hover:border-green-electric/40', title: 'group-hover:text-green-electric' },
-		violet: { card: 'hover:border-violet-accent/30', bar: 'from-violet-accent via-violet-accent/50', icon: 'text-violet-accent group-hover:border-violet-accent/40', title: 'group-hover:text-violet-accent' },
-		amber: { card: 'hover:border-amber-accent/30', bar: 'from-amber-accent via-amber-accent/50', icon: 'text-amber-accent group-hover:border-amber-accent/40', title: 'group-hover:text-amber-accent' }
+		light: { card: 'hover:border-mono-light/30', bar: 'from-mono-light via-mono-light/50', icon: 'text-mono-light group-hover:border-mono-light/40', title: 'group-hover:text-mono-light' },
+		mid: { card: 'hover:border-mono-mid/30', bar: 'from-mono-mid via-mono-mid/50', icon: 'text-mono-mid group-hover:border-mono-mid/40', title: 'group-hover:text-mono-mid' }
 	};
 
 	const expect = [
 		{ title: '~120 Competitors', desc: 'Students from MIT, Harvard, Princeton, Stanford, CMU, and more.', c: tone.green, icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z' },
-		{ title: 'Two-Day Event', desc: `${competitionEventDates} on MIT campus in Cambridge, MA.`, c: tone.violet, icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
-		{ title: 'Live Trading Cases', desc: 'Cases designed by our board and released during the competition.', c: tone.amber, icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
+		{ title: 'Two-Day Event', desc: `${competitionEventDates} on MIT campus in Cambridge, MA.`, c: tone.light, icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+		{ title: 'Live Trading Cases', desc: 'Cases designed by our board and released during the competition.', c: tone.mid, icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
 		{ title: 'Compete Individually', desc: 'Every competitor trades on their own.', c: tone.green, icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
-		{ title: 'Meals & Housing', desc: 'Breakfast, lunch, and housing provided.', c: tone.violet, icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
-		{ title: 'Sponsor Networking', desc: 'Networking opportunities with our sponsor firms.', c: tone.amber, icon: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' }
+		{ title: 'Meals & Housing', desc: 'Breakfast, lunch, and housing provided.', c: tone.light, icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+		{ title: 'Sponsor Networking', desc: 'Networking opportunities with our sponsor firms.', c: tone.mid, icon: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' }
 	];
 
 	// ── Gallery carousel ─────────────────────────────────────────
@@ -206,11 +206,11 @@
 				</a>
 			</div>
 		{:else if applicationStatus === 'not_yet_open'}
-			<div class="relative overflow-hidden border border-amber-accent/20 bg-amber-accent/[0.03] p-6 md:p-8">
-				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-amber-accent/50 via-amber-accent/20 to-transparent"></div>
-				<div class="inline-flex items-center gap-2 rounded-full bg-amber-accent/10 px-3 py-1 mb-3">
-					<span class="h-2 w-2 rounded-full bg-amber-accent"></span>
-					<span class="font-mono text-xs tracking-[0.2em] uppercase text-amber-accent/90">Applications Not Yet Open</span>
+			<div class="relative overflow-hidden border border-mono-mid/20 bg-mono-mid/[0.03] p-6 md:p-8">
+				<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-mono-mid/50 via-mono-mid/20 to-transparent"></div>
+				<div class="inline-flex items-center gap-2 rounded-full bg-mono-mid/10 px-3 py-1 mb-3">
+					<span class="h-2 w-2 rounded-full bg-mono-mid"></span>
+					<span class="font-mono text-xs tracking-[0.2em] uppercase text-mono-mid/90">Applications Not Yet Open</span>
 				</div>
 				<h3 class="font-display text-xl md:text-2xl font-[700] text-zinc-50">{competitionYear} Competition</h3>
 				<p class="mt-1 text-sm text-zinc-300 font-light max-w-xl">
