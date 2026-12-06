@@ -5,7 +5,6 @@
 
 	let wrap: HTMLDivElement;
 	let pre: HTMLPreElement;
-	let glitch: HTMLPreElement;
 	let glowEl: HTMLPreElement;
 	let fontSize = $state(16);
 	let settled = $state(false);
@@ -13,13 +12,12 @@
 	const TEXT = ART.join('\n');
 	const LH = 1.05;
 
-	// Shimmer: lightness = 43 + 14·max(0, sin(c/5 + 0.4r − t/450))³ in hsl(155 100% L).
-	const shade = (phase: number) => 43 + 14 * Math.max(0, Math.sin(phase)) ** 3;
+	// Shimmer: lightness = 40 + 8·max(0, sin(c/5 + 0.4r − t/450))³ in hsl(155 100% L).
+	const shade = (phase: number) => 40 + 8 * Math.max(0, Math.sin(phase)) ** 3;
 
 	onMount(() => {
 		const still = reducedMotion();
 		const cheap = lite();
-		const mouse = { col: -99, row: -99 };
 		let start = 0;
 		let resolveAt: number[][] = [];
 		let assembleEnd = 0;
@@ -27,9 +25,7 @@
 		let visible = true;
 		let last = 0;
 		let k = 0; // |wave vector| in rad per px
-		let glitching = false;
 		let boot: Map<string, [string, string]> | null = null;
-		let cellW = 0;
 
 		/**
 		 * After assembly the logo is plain text painted with a diagonal repeating gradient
@@ -41,7 +37,6 @@
 			pre.appendChild(probe);
 			const cw = probe.getBoundingClientRect().width / 20;
 			probe.remove();
-			cellW = cw;
 			const lh = fontSize * LH;
 			if (!cw) return;
 			const kx = 1 / (5 * cw);
@@ -65,7 +60,7 @@
 		};
 
 		const ro = new ResizeObserver(() => {
-			fontSize = Math.min(28, wrap.clientWidth / (WIDTH * 0.62));
+			fontSize = Math.min(20, wrap.clientWidth / (WIDTH * 0.62));
 			requestAnimationFrame(layoutGradient);
 		});
 		ro.observe(wrap);
@@ -84,7 +79,6 @@
 						glow += ' ';
 						return;
 					}
-					const near = Math.hypot((c - mouse.col) * 0.5, r - mouse.row) < 2.2;
 					if (t - start < resolveAt[r][c]) {
 						glow += ' ';
 						const cell = boot?.get(`${r},${c}`);
@@ -94,9 +88,6 @@
 						} else
 							out +=
 								Math.random() < 0.55 ? `<span style="color:#034c2e">${esc(randomGlyph())}</span>` : ' ';
-					} else if (near && Math.random() < 0.5) {
-						glow += ' ';
-						out += `<span style="color:#ff3b3b">${esc(randomGlyph())}</span>`;
 					} else {
 						out += ch;
 						glow += ch;
@@ -116,22 +107,6 @@
 			setShift(t);
 		};
 
-		const renderGlitch = () => {
-			let out = '';
-			let any = false;
-			ART.forEach((line, r) => {
-				if (Math.abs(r - mouse.row) < 2.5)
-					[...line].forEach((ch, c) => {
-						const near = ch !== ' ' && Math.hypot((c - mouse.col) * 0.5, r - mouse.row) < 2.2;
-						if (near) any = true;
-						out += near && Math.random() < 0.5 ? `<span>${esc(randomGlyph())}</span>` : ' ';
-					});
-				out += '\n';
-			});
-			glitch.innerHTML = any ? out : '';
-			return any;
-		};
-
 		const frame = (t: number) => {
 			raf = requestAnimationFrame(frame);
 			// held boot glyphs only flicker, so they need fewer frames than the resolve sweep
@@ -145,20 +120,8 @@
 					if (cheap) return cancelAnimationFrame(raf);
 				} else return renderAssembly(t);
 			}
-			if (glitching) glitching = renderGlitch();
 		};
 
-		const onMove = (e: PointerEvent) => {
-			const r = pre.getBoundingClientRect();
-			mouse.col = (e.clientX - r.left) / (cellW || r.width / WIDTH);
-			mouse.row = (e.clientY - r.top) / (fontSize * LH);
-			const nearLogo = mouse.row > -3 && mouse.row < ART.length + 3 && mouse.col > -5 && mouse.col < WIDTH + 5;
-			if (nearLogo) glitching = true;
-			else if (glitching) {
-				glitching = false;
-				glitch.innerHTML = '';
-			}
-		};
 		const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
 
 		let running = false;
@@ -189,7 +152,6 @@
 		};
 
 		whenBooted().then(() => {
-			if (!cheap) window.addEventListener('pointermove', onMove, { passive: true });
 			if (running) return;
 			start = performance.now();
 			if (still) {
@@ -205,7 +167,6 @@
 			cancelAnimationFrame(raf);
 			ro.disconnect();
 			io.disconnect();
-			window.removeEventListener('pointermove', onMove);
 		};
 	});
 </script>
@@ -218,7 +179,6 @@
 		class="ascii-logo shimmer relative"
 		style="min-height: {ART.length * LH}em"
 		aria-hidden="true"></pre>
-	<pre bind:this={glitch} class="ascii-logo glitch" aria-hidden="true"></pre>
 </div>
 
 <style>
@@ -236,7 +196,7 @@
 		position: absolute;
 		inset: 0;
 		color: transparent;
-		text-shadow: 0 0 6px rgba(0, 220, 130, 0.4);
+		text-shadow: 0 0 6px rgba(0, 220, 130, 0.15);
 		pointer-events: none;
 	}
 	.shimmer {
@@ -247,15 +207,5 @@
 		-webkit-background-clip: text;
 		background-clip: text;
 		background-origin: padding-box;
-	}
-	.glitch {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-	}
-	.glitch :global(span) {
-		color: #ff3b3b;
-		background: #050505;
-		text-shadow: 0 0 6px rgba(255, 59, 59, 0.45);
 	}
 </style>

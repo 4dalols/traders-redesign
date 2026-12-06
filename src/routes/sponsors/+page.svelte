@@ -148,7 +148,7 @@
 								href={sponsor.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="group flex items-center justify-center bg-white {tierStyles[tier].padding} border border-zinc-200/10 transition-all duration-300 {tierStyles[tier].borderHover} hover:bg-white {sponsor.logoFill
+								class="group flex items-center justify-center bg-zinc-300 {tierStyles[tier].padding} border border-zinc-200/10 transition-all duration-300 {tierStyles[tier].borderHover} hover:bg-zinc-200 {sponsor.logoFill
 									? 'min-h-[4.5rem] md:min-h-[5.5rem]'
 									: ''}"
 								title={sponsor.name}

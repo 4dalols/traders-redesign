@@ -9,10 +9,7 @@
 	import CompetitionApplyBanner from '$lib/components/CompetitionApplyBanner.svelte';
 	import BootScreen from '$lib/components/BootScreen.svelte';
 	import ScrollProgress from '$lib/components/ScrollProgress.svelte';
-	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
-	import Lenis from 'lenis';
-	import { lite, reducedMotion } from '$lib/fx/actions';
 	import { whenBooted } from '$lib/fx/ascii';
 	import { applyTitleFx } from '$lib/fx/titles';
 
@@ -33,16 +30,7 @@
 
 	let mobileMenuOpen = $state(false);
 
-	let lenis: Lenis | undefined;
-	onMount(() => {
-		if (!reducedMotion() && !lite())
-			lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: true });
-		return () => {
-			lenis?.destroy();
-		};
-	});
-	afterNavigate(async ({ type }) => {
-		if (type !== 'popstate') lenis?.scrollTo(0, { immediate: true, force: true });
+	afterNavigate(async () => {
 		await whenBooted();
 		applyTitleFx();
 	});
@@ -68,7 +56,7 @@
 	<meta name="twitter:image" content="{siteUrl}/og.png" />
 </svelte:head>
 
-<!-- SVG filter: makes white pixels transparent (used for HRT logo in ticker) -->
+<!-- SVG filters: make white pixels transparent (used for ticker logos) -->
 <svg class="absolute h-0 w-0" aria-hidden="true">
 	<defs>
 		<filter id="remove-white" color-interpolation-filters="sRGB">
@@ -77,6 +65,14 @@
 				0 1 0 0 0
 				0 0 1 0 0
 				0 0.234 -1.234 1 0
+			" />
+		</filter>
+		<filter id="knockout" color-interpolation-filters="sRGB">
+			<feColorMatrix type="matrix" values="
+				1 0 0 0 0
+				0 1 0 0 0
+				0 0 1 0 0
+				-0.2126 -0.7152 -0.0722 1 0
 			" />
 		</filter>
 	</defs>
