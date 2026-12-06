@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'lenis/dist/lenis.css';
 
 @theme {
 	--font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;

@@ -13,6 +13,13 @@
 		import: 'default'
 	}) as Record<string, string>;
 
+	// logos with white or coloured detail inside a shape need it cut out before going white
+	const tickerFilter: Record<string, string> = {
+		'hrt.png': 'remove-white',
+		'two_sigma.png': 'knockout',
+		'sunrise_futures.png': 'knockout'
+	};
+
 	function getSponsorLogo(filename: string): string {
 		const key = `/src/lib/assets/sponsors/${filename}`;
 		return sponsorLogos[key] || '';
@@ -157,8 +164,8 @@
 						src={getSponsorLogo(sponsor.logo)}
 						decoding="async"
 						alt={sponsor.name}
-						class="h-20 w-auto max-w-[220px] object-contain opacity-30 transition-opacity duration-300 hover:opacity-60 {sponsor.logo !== 'hrt.png' ? 'brightness-0 invert' : ''}"
-						style={sponsor.logo === 'hrt.png' ? 'filter: url(#remove-white) brightness(0) invert(1)' : ''}
+						class="h-20 w-auto max-w-[220px] object-contain opacity-30 transition-opacity duration-300 hover:opacity-60 {tickerFilter[sponsor.logo] ? '' : 'brightness-0 invert'}"
+						style={tickerFilter[sponsor.logo] ? `filter: url(#${tickerFilter[sponsor.logo]}) brightness(0) invert(1)` : ''}
 					/>
 				</a>
 				<span class="text-green-electric/20 text-[6px]">◆</span>
