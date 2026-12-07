@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { inView } from '$lib/fx/actions';
 
-	let { value, accentClass = 'text-green-electric/25', suffix = '' }: {
+	let { value, accentClass = 'text-green-electric', suffix = '' }: {
 		value: string;
 		accentClass?: string;
 		suffix?: string;
