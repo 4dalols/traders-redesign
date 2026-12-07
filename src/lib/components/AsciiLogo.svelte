@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { TRADERS_ART as ART, esc, handoff, randomGlyph, whenBooted } from '$lib/fx/ascii';
-	import { lite, reducedMotion } from '$lib/fx/actions';
+	import { reducedMotion } from '$lib/fx/actions';
 
 	let wrap: HTMLDivElement;
 	let pre: HTMLPreElement;
@@ -12,51 +12,18 @@
 	const TEXT = ART.join('\n');
 	const LH = 1.05;
 
-	// Shimmer: lightness = 40 + 8·max(0, sin(c/5 + 0.4r − t/450))³ in hsl(155 100% L).
-	const shade = (phase: number) => 40 + 8 * Math.max(0, Math.sin(phase)) ** 3;
-
 	onMount(() => {
 		const still = reducedMotion();
-		const cheap = lite();
 		let start = 0;
 		let resolveAt: number[][] = [];
 		let assembleEnd = 0;
 		let raf = 0;
 		let visible = true;
 		let last = 0;
-		let k = 0; // |wave vector| in rad per px
 		let boot: Map<string, [string, string]> | null = null;
 
-		/**
-		 * After assembly the logo is plain text painted with a diagonal repeating gradient
-		 * that reproduces the per-character wave; animating it only moves a CSS variable.
-		 */
 		const layoutGradient = () => {
-			const probe = document.createElement('span');
-			probe.textContent = '█'.repeat(20);
-			pre.appendChild(probe);
-			const cw = probe.getBoundingClientRect().width / 20;
-			probe.remove();
-			const lh = fontSize * LH;
-			if (!cw) return;
-			const kx = 1 / (5 * cw);
-			const ky = 0.4 / lh;
-			k = Math.hypot(kx, ky);
-			const angle = (Math.atan2(kx, -ky) * 180) / Math.PI;
-			const period = (2 * Math.PI) / k;
-			const N = 32;
-			const stops = Array.from({ length: N + 1 }, (_, i) => {
-				const u = (i / N) * period;
-				return `hsl(155 100% ${shade(k * u).toFixed(1)}%) calc(var(--shift) + ${u.toFixed(2)}px)`;
-			});
-			pre.style.backgroundImage = `repeating-linear-gradient(${angle.toFixed(2)}deg, ${stops.join(', ')})`;
-		};
-		const setShift = (t: number) => {
-			if (!k) return;
-			const period = (2 * Math.PI) / k;
-			// phase at char centre (c,r): k·s − 0.3 − t/450, s measured from the top-left corner
-			const shift = ((((0.3 + t / 450) / k) % period) + period) % period;
-			pre.style.setProperty('--shift', `${shift.toFixed(2)}px`);
+			pre.style.backgroundImage = 'linear-gradient(#00dc82, #00dc82)';
 		};
 
 		const ro = new ResizeObserver(() => {
@@ -104,7 +71,6 @@
 			pre.textContent = TEXT;
 			glowEl.textContent = TEXT;
 			settled = true;
-			setShift(t);
 		};
 
 		const frame = (t: number) => {
@@ -113,11 +79,10 @@
 			const gap = assembleEnd === Infinity ? 66 : 33;
 			if (!visible || t - last < gap) return;
 			last = t;
-			setShift(t);
 			if (!settled) {
 				if (t - start >= assembleEnd) {
 					settle(t);
-					if (cheap) return cancelAnimationFrame(raf);
+					return cancelAnimationFrame(raf);
 				} else return renderAssembly(t);
 			}
 		};
@@ -182,11 +147,6 @@
 </div>
 
 <style>
-	@property --shift {
-		syntax: '<length>';
-		inherits: false;
-		initial-value: 0px;
-	}
 	.ascii-logo {
 		font-family: ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', 'Courier New', monospace;
 		line-height: 1.05;
@@ -200,9 +160,6 @@
 		pointer-events: none;
 	}
 	.shimmer {
-		/* own layer: the moving gradient repaints only the logo */
-		will-change: transform;
-		contain: paint;
 		color: transparent;
 		-webkit-background-clip: text;
 		background-clip: text;
