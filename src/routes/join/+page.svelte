@@ -166,7 +166,6 @@
 		<!-- Timeline -->
 		<div class="relative">
 			<!-- Vertical line -->
-			<div class="absolute left-[23px] top-0 bottom-0 w-[1px] bg-gradient-to-b from-green-electric/30 via-mono-light/20 to-transparent hidden md:block"></div>
 
 			<div class="space-y-4">
 				{#each [
