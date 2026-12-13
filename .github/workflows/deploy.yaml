@@ -25,6 +25,8 @@ jobs:
         env:
           # Forks and copies are served from <owner>.github.io/<repo>/, not the custom domain.
           BASE_PATH: ${{ github.repository != 'traders/traders.github.io' && format('/{0}', github.event.repository.name) || '' }}
+          VITE_BASE_PATH: ${{ github.repository != 'traders/traders.github.io' && format('/{0}', github.event.repository.name) || '' }}
+          VITE_SITE_ORIGIN: ${{ github.repository != 'traders/traders.github.io' && format('https://{0}.github.io', github.repository_owner) || 'https://traders.mit.edu' }}
 
       - name: Drop custom domain outside the main repo
         if: github.repository != 'traders/traders.github.io'

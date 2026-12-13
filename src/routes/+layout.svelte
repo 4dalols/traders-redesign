@@ -15,8 +15,8 @@
 
 	let { children } = $props();
 
-	const siteOrigin = import.meta.env.VITE_SITE_ORIGIN ?? 'https://4dalols.github.io';
-	const siteUrl = siteOrigin + (import.meta.env.VITE_BASE_PATH ?? '/traders-redesign');
+	const siteOrigin = import.meta.env.VITE_SITE_ORIGIN ?? 'https://traders.mit.edu';
+	const siteUrl = siteOrigin + (import.meta.env.VITE_BASE_PATH ?? '');
 	const siteDescription =
 		"MIT's premier undergraduate quantitative finance club. Hosting the largest intercollegiate trading competition.";
 
