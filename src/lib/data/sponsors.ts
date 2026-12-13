@@ -14,6 +14,7 @@ export const sponsors: Sponsor[] = [
 	{ name: 'Citadel', logo: 'citadel.png', url: 'https://citadel.com', tier: 'diamond' },
 	{ name: 'Jane Street', logo: 'janestreet.png', url: 'https://www.janestreet.com/', tier: 'diamond' },
 	{ name: 'Jump Trading', logo: 'jump.png', url: 'https://www.jumptrading.com/', tier: 'diamond' },
+	{ name: 'Susquehanna', logo: 'sig.png', url: 'https://sig.com/', tier: 'diamond' },
 	// Platinum
 	{ name: 'Hudson River Trading', logo: 'hrt.png', url: 'https://www.hudsonrivertrading.com/', tier: 'platinum' },
 	{ name: 'Optiver', logo: 'optiver.svg', url: 'https://optiver.com/', tier: 'platinum' },
